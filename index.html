@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FFF7EC">
-<meta name="description" content="왕전초 친구들을 위한 창의수학 놀이터 — 연산왕, 길찾기왕, 눈치왕, 사과게임왕, 한붓그리기왕을 한곳에서 골라 바로 시작하고, 우리 반 기록도 확인해요.">
+<meta name="description" content="왕전초 친구들을 위한 창의수학 놀이터 — 학년·번호를 먼저 적고 연산왕, 길찾기왕, 눈치왕, 사과게임왕, 한붓그리기왕을 골라 시작하면 한 판이 끝날 때 기록이 저절로 저장돼요.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2216%22%20fill=%22%23FFF1D6%22/%3E%3Ctext%20x=%2232%22%20y=%2244%22%20font-size=%2230%22%20text-anchor=%22middle%22%3E%F0%9F%A7%AE%3C/text%3E%3C/svg%3E">
 <title>♡왕전초 창의수학 놀이터!♡</title>
 <style>
@@ -40,7 +40,7 @@ body{
   margin:0 auto;
   padding:calc(22px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(26px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
 }
-.hero{text-align:center;padding:2px 2px 16px}
+.hero{text-align:center;padding:2px 2px 14px}
 .hero .kicker{
   display:inline-block;
   margin:0 0 8px;
@@ -71,6 +71,57 @@ h1 .hh{color:#F0618F}
   letter-spacing:-.01em;
   word-break:keep-all;
 }
+
+/* ---------------- 도전자 적기 ---------------- */
+.who{
+  margin:4px 0 16px;
+  padding:14px 14px 12px;
+  background:#FFFFFF;
+  border:2px solid #FFE0A8;
+  border-radius:22px;
+  box-shadow:0 2px 4px rgba(180,120,20,.06), 0 12px 26px rgba(180,120,20,.10);
+}
+.who-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.who-t{margin:0;font-size:16px;font-weight:900;color:#8A5A05;letter-spacing:-.03em}
+.who-s{margin:0;font-size:11.5px;font-weight:800;color:#A98544;letter-spacing:-.01em}
+.who-row{display:flex;gap:8px;margin-top:10px}
+.who-f{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-weight:900;color:#8A6A22;letter-spacing:-.01em}
+.who-f.wide{flex:1.35 1 0}
+.who-f i{font-style:normal;font-weight:800;color:#B9A16E}
+.who-f input{
+  width:100%;height:54px;border:2px solid #F0DDB6;border-radius:15px;background:#FFFDF7;
+  text-align:center;font:inherit;font-size:21px;font-weight:900;color:#3A2C1A;padding:0 4px;
+  -webkit-appearance:none;appearance:none;
+}
+.who-f.wide input{font-size:18px;text-align:left;padding:0 12px}
+.who-f input::placeholder{font-size:15px;font-weight:800;color:#CDBC99}
+.who-f input:focus{outline:none;border-color:#F0A93B;background:#FFFFFF;box-shadow:0 0 0 4px rgba(240,169,59,.18)}
+.who-f input::-webkit-outer-spin-button,.who-f input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.who-msg{
+  margin:9px 0 0;min-height:17px;
+  font-size:12.5px;font-weight:900;line-height:1.35;color:#B4791B;letter-spacing:-.01em;word-break:keep-all;
+}
+.who-msg.bad{color:#D0342C}
+.who-msg.bad{animation:wig .32s ease}
+@keyframes wig{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+
+/* ---------------- 지금 도전자 배지 ---------------- */
+.now{
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  margin:11px 0 0;padding:11px 12px;
+  background:linear-gradient(135deg,#FFF0D2 0%,#FFE2E9 100%);
+  border:1.5px solid #FBD3A6;border-radius:16px;
+}
+.now-t{flex:1 1 auto;min-width:0;font-size:14.5px;font-weight:900;color:#7A4A05;letter-spacing:-.02em;word-break:keep-all}
+.now-t b{color:#3A2C1A}
+.now button{
+  flex:0 0 auto;height:38px;padding:0 13px;border:1.5px solid #E7B978;border-radius:12px;
+  background:#FFFFFF;color:#8A5A05;font:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.02em;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.now button:active{transform:translateY(1px)}
+
+/* ---------------- 게임 카드 ---------------- */
 .grid{
   list-style:none;
   margin:0;
@@ -182,10 +233,14 @@ h1 .hh{color:#F0618F}
   .icon{width:58px;height:58px;font-size:29px}
   .name{font-size:17.5px}
   .desc{font-size:13.2px}
+  .who{padding:16px 16px 13px}
+  .who-f input{height:58px;font-size:23px}
+  .who-f.wide input{font-size:19px}
 }
 @media (prefers-reduced-motion:reduce){
   .card,.records{transition:none}
   .card:hover{transform:none}
+  .who-msg.bad{animation:none}
 }
 </style>
 </head>
@@ -194,12 +249,32 @@ h1 .hh{color:#F0618F}
   <header class="hero">
     <p class="kicker">🧮 왕전초 친구들 모두 모여라</p>
     <h1>♡왕전초 창의수학 놀이터!♡</h1>
-    <p class="sub">하고 싶은 놀이를 골라 바로 시작해요.<br>한 판이 끝나면 학년·번호를 적어 기록을 남길 수 있어요!</p>
+    <p class="sub">먼저 학년·번호를 적고, 하고 싶은 놀이를 골라 시작해요.<br>한 판이 끝나면 기록이 저절로 저장돼요!</p>
   </header>
 
-  <ul class="grid">
+  <section class="who" id="who">
+    <div class="who-top">
+      <p class="who-t">🙋 도전자 적기</p>
+      <p class="who-s">학년·번호는 꼭! 이름은 안 적어도 돼요</p>
+    </div>
+    <div class="who-row">
+      <label class="who-f"><span>학년</span>
+        <input id="whoGrade" type="number" inputmode="numeric" min="1" max="6" step="1" placeholder="3" autocomplete="off" enterkeyhint="next" aria-label="학년"></label>
+      <label class="who-f"><span>번호</span>
+        <input id="whoNum" type="number" inputmode="numeric" min="1" max="99" step="1" placeholder="12" autocomplete="off" enterkeyhint="next" aria-label="번호"></label>
+      <label class="who-f wide"><span>이름 <i>(선택)</i></span>
+        <input id="whoName" type="text" maxlength="10" placeholder="김철수" autocomplete="off" enterkeyhint="done" aria-label="이름"></label>
+    </div>
+    <p class="who-msg" id="whoMsg" role="status" aria-live="polite"></p>
+    <div class="now" id="now" hidden>
+      <span class="now-t">🙋 <b id="nowWho"></b> 도전 중</span>
+      <button id="nowReset" type="button">🔄 새 도전자</button>
+    </div>
+  </section>
+
+  <ul class="grid" id="grid">
     <li>
-      <a class="card c1" href="https://chohanui2-home.github.io/wangjeon-math/">
+      <a class="card c1" href="https://chohanui2-home.github.io/wangjeon-math/" data-game="math">
         <span class="icon" aria-hidden="true">🧮</span>
         <span class="body">
           <h2 class="name">♡왕전초 연산왕!♡</h2>
@@ -209,7 +284,7 @@ h1 .hh{color:#F0618F}
       </a>
     </li>
     <li>
-      <a class="card c2" href="https://chohanui2-home.github.io/wangjeon-connect/">
+      <a class="card c2" href="https://chohanui2-home.github.io/wangjeon-connect/" data-game="connect">
         <span class="icon" aria-hidden="true">🌈</span>
         <span class="body">
           <h2 class="name">♡왕전초 길찾기왕!♡</h2>
@@ -219,7 +294,7 @@ h1 .hh{color:#F0618F}
       </a>
     </li>
     <li>
-      <a class="card c3" href="https://chohanui2-home.github.io/wangjeon-nunchi/">
+      <a class="card c3" href="https://chohanui2-home.github.io/wangjeon-nunchi/" data-game="nunchi">
         <span class="icon" aria-hidden="true">🎨</span>
         <span class="body">
           <h2 class="name">♡왕전초 눈치왕!♡</h2>
@@ -229,7 +304,7 @@ h1 .hh{color:#F0618F}
       </a>
     </li>
     <li>
-      <a class="card c4" href="https://chohanui2-home.github.io/apple-game/">
+      <a class="card c4" href="https://chohanui2-home.github.io/apple-game/" data-game="apple">
         <span class="icon" aria-hidden="true">🍎</span>
         <span class="body">
           <h2 class="name">♡왕전초 사과게임왕!♡</h2>
@@ -239,7 +314,7 @@ h1 .hh{color:#F0618F}
       </a>
     </li>
     <li>
-      <a class="card c5" href="https://chohanui2-home.github.io/one-stroke/">
+      <a class="card c5" href="https://chohanui2-home.github.io/one-stroke/" data-game="one-stroke">
         <span class="icon" aria-hidden="true">✏️</span>
         <span class="body">
           <h2 class="name">♡왕전초 한붓그리기왕!♡</h2>
@@ -261,5 +336,125 @@ h1 .hh{color:#F0618F}
 
   <p class="foot">놀이 5가지 · 스마트폰과 태블릿에서 모두 즐길 수 있어요</p>
 </main>
+
+<script>
+(function () {
+  'use strict';
+  var CH_KEY = 'wj_challenger_v1';
+  var $ = function (id) { return document.getElementById(id); };
+  var gEl = $('whoGrade'), nEl = $('whoNum'), sEl = $('whoName');
+  var msg = $('whoMsg'), now = $('now'), nowWho = $('nowWho'), resetBtn = $('nowReset');
+
+  function cleanName(v) {
+    return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, 10);
+  }
+
+  function read() {
+    var g = parseInt(gEl.value, 10), n = parseInt(nEl.value, 10);
+    return {
+      g: (g >= 1 && g <= 6) ? g : 0,
+      n: (n >= 1 && n <= 99) ? n : 0,
+      s: cleanName(sEl.value)
+    };
+  }
+
+  function valid(c) { return c.g >= 1 && c.g <= 6 && c.n >= 1 && c.n <= 99; }
+
+  function label(c) {
+    return c.g + '학년 ' + c.n + '번' + (c.s ? ' ' + c.s : '');
+  }
+
+  function store(c) {
+    try {
+      if (c && valid(c)) { sessionStorage.setItem(CH_KEY, JSON.stringify(c)); }
+      else { sessionStorage.removeItem(CH_KEY); }
+    } catch (e) {}
+  }
+
+  function paint(quiet) {
+    var c = read();
+    if (valid(c)) {
+      store(c);
+      nowWho.textContent = label(c);
+      now.hidden = false;
+      if (!quiet) {
+        msg.textContent = '준비 끝! 하고 싶은 놀이를 눌러요.';
+        msg.className = 'who-msg';
+      }
+    } else {
+      store(null);
+      now.hidden = true;
+      if (!quiet) {
+        msg.textContent = c.g || c.n ? '학년과 번호를 모두 적어 주세요.' : '';
+        msg.className = 'who-msg';
+      }
+    }
+  }
+
+  function complain(text) {
+    msg.textContent = text;
+    msg.className = 'who-msg bad';
+    void msg.offsetWidth;
+    msg.className = 'who-msg bad';
+  }
+
+  /* 놀이터로 돌아왔을 때 아까 적은 도전자를 그대로 보여 준다 */
+  (function restore() {
+    var raw = null, o = null;
+    try { raw = sessionStorage.getItem(CH_KEY); } catch (e) { raw = null; }
+    if (!raw) { return; }
+    try { o = JSON.parse(raw) || {}; } catch (e) { o = null; }
+    if (!o) { return; }
+    var c = { g: parseInt(o.g, 10) || 0, n: parseInt(o.n, 10) || 0, s: cleanName(o.s) };
+    if (!valid(c)) { return; }
+    gEl.value = c.g;
+    nEl.value = c.n;
+    sEl.value = c.s;
+    paint(true);
+    msg.textContent = '아까 적은 도전자예요. 새 친구면 🔄 새 도전자를 눌러요.';
+    msg.className = 'who-msg';
+  })();
+
+  gEl.addEventListener('input', function () { paint(true); });
+  nEl.addEventListener('input', function () { paint(true); });
+  sEl.addEventListener('input', function () { paint(true); });
+  gEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); nEl.focus(); } });
+  nEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); sEl.focus(); } });
+  sEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); sEl.blur(); paint(); } });
+
+  /* 새 도전자: 적어 둔 것을 지우고 처음부터 */
+  resetBtn.addEventListener('click', function () {
+    gEl.value = ''; nEl.value = ''; sEl.value = '';
+    store(null);
+    now.hidden = true;
+    msg.textContent = '새 도전자를 적어 주세요!';
+    msg.className = 'who-msg';
+    try { gEl.focus(); } catch (e) {}
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+  });
+
+  /* 게임 카드: 학년·번호가 없으면 들어가지 못하게 막는다 */
+  var cards = document.querySelectorAll('.card');
+  for (var i = 0; i < cards.length; i++) {
+    cards[i].addEventListener('click', function (ev) {
+      var c = read();
+      if (!valid(c)) {
+        ev.preventDefault();
+        complain('먼저 학년과 번호를 입력해 주세요!');
+        try {
+          (c.g ? nEl : gEl).focus();
+          (c.g ? nEl : gEl).scrollIntoView({ block: 'center', behavior: 'smooth' });
+        } catch (e) {}
+        return;
+      }
+      store(c);
+      var href = this.getAttribute('href');
+      var sep = href.indexOf('?') >= 0 ? '&' : '?';
+      var extra = 'g=' + c.g + '&n=' + c.n + (c.s ? '&name=' + encodeURIComponent(c.s) : '');
+      this.setAttribute('href', href.split('?')[0] + sep + extra);
+    });
+  }
+})();
+</script>
 </body>
 </html>
