@@ -415,9 +415,9 @@ h1 .hh{color:#F0618F}
     msg.className = 'who-msg';
   })();
 
-  gEl.addEventListener('input', function () { paint(true); });
-  nEl.addEventListener('input', function () { paint(true); });
-  sEl.addEventListener('input', function () { paint(true); });
+  gEl.addEventListener('input', function () { paint(false); });
+  nEl.addEventListener('input', function () { paint(false); });
+  sEl.addEventListener('input', function () { paint(false); });
   gEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); nEl.focus(); } });
   nEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); sEl.focus(); } });
   sEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); sEl.blur(); paint(); } });
