@@ -450,9 +450,8 @@ h1 .hh{color:#F0618F}
       }
       store(c);
       var href = this.getAttribute('href');
-      var sep = href.indexOf('?') >= 0 ? '&' : '?';
       var extra = 'g=' + c.g + '&n=' + c.n + (c.s ? '&name=' + encodeURIComponent(c.s) : '');
-      this.setAttribute('href', href.split('?')[0] + sep + extra);
+      this.setAttribute('href', href.split('?')[0] + '?' + extra);
     });
   }
 })();
