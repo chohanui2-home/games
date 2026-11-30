@@ -370,13 +370,43 @@ tr.me td.rank{color:#B45309}
     renderTeacher();
   }
 
+  /* 동점 처리 — 1) 점수 높은 순 2) 소요 시간(duration_sec) 짧은 순 3) 먼저 깬 순.
+     한붓그리기왕은 25문제를 다 풀면 모두 같은 점수라, 시간을 잰 기록으로 순위를 가른다. */
+  function durationOf(r) {
+    var d = num(r.duration_sec);
+    return d > 0 ? d : 0;
+  }
+  function rankCmp(a, b) {
+    var d = num(b.score) - num(a.score);
+    if (d !== 0) { return d; }
+    var da = durationOf(a), db = durationOf(b);
+    if (da && db && da !== db) { return da - db; }   /* 둘 다 시간이 있으면 더 빨리 푼 쪽이 위 */
+    if (da && !db) { return -1; }                    /* 시간을 잰 기록이 안 잰 기록보다 위 */
+    if (!da && db) { return 1; }
+    return num(a.created_at) - num(b.created_at);
+  }
+  /* 기록 칸에 소요 시간을 붙인다. detail 에 이미 '초/분'이 있으면 그대로 둔다. */
+  function durLabel(sec) {
+    var s = Math.round(num(sec));
+    if (!(s > 0)) { return ''; }
+    if (s < 60) { return s + '초'; }
+    var m = Math.floor(s / 60), r = s % 60;
+    return m + '분' + (r ? ' ' + r + '초' : '');
+  }
+  function detailText(r) {
+    var d = String(r.detail == null ? '' : r.detail).trim();
+    var t = durLabel(r.duration_sec);
+    if (t && d.indexOf('초') < 0 && d.indexOf('분') < 0) { d = d ? d + ' · ' + t : t; }
+    return d;
+  }
+
   function bestByStudent(list, gameId) {
     var best = {}, i, r, k;
     for (i = 0; i < list.length; i++) {
       r = list[i];
       if (gameId && r.game_id !== gameId) { continue; }
       k = r.game_id + '|' + r.grade + '-' + r.student_num;
-      if (!best[k] || num(r.score) > num(best[k].score)) { best[k] = r; }
+      if (!best[k] || rankCmp(r, best[k]) < 0) { best[k] = r; }
     }
     var out = [];
     for (k in best) { if (best.hasOwnProperty(k)) { out.push(best[k]); } }
@@ -395,10 +425,7 @@ tr.me td.rank{color:#B45309}
       if (!mine.length) { continue; }
       any = true;
       var best = bestByStudent(mine, g.id);
-      best.sort(function (a, b) {
-        if (num(b.score) !== num(a.score)) { return num(b.score) - num(a.score); }
-        return num(a.created_at) - num(b.created_at);
-      });
+      best.sort(rankCmp);
       var top = best.slice(0, 10);
       html += '<div class="gamehead">' + g.icon + ' ' + esc(g.name) +
               ' <span>참여 ' + best.length + '명 · 기록 ' + mine.length + '건</span></div>';
@@ -411,7 +438,7 @@ tr.me td.rank{color:#B45309}
                 '<td>' + r.student_num + '</td>' +
                 '<td class="name">' + (r.student_name ? esc(r.student_name) : '-') + '</td>' +
                 '<td><b>' + fmt(r.score) + '</b>' + (g.unit === '문제' ? '문제' : '점') + '</td>' +
-                '<td class="detail">' + esc(r.detail || '') + '</td></tr>';
+                '<td class="detail">' + esc(detailText(r)) + '</td></tr>';
       }
       html += '</tbody></table></div>';
     }
@@ -477,7 +504,7 @@ tr.me td.rank{color:#B45309}
         '<td>' + r.student_num + '</td>' +
         '<td class="name">' + (r.student_name ? esc(r.student_name) : '-') + '</td>' +
         '<td><b>' + fmt(r.score) + '</b></td>' +
-        '<td class="detail">' + esc(r.detail || '') + '</td>' +
+        '<td class="detail">' + esc(detailText(r)) + '</td>' +
         (showDel ? '<td><button class="del" data-id="' + r.id + '" type="button" aria-label="이 기록 지우기">✕</button></td>' : '') +
         '</tr>';
     }
